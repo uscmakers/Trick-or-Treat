@@ -1,52 +1,19 @@
 
-from kokoro import KPipeline
-import sounddevice as sd
+import torch
+import torchaudio as ta
+from chatterbox.tts import ChatterboxTTS
 
-pipeline = KPipeline(lang_code="a")
+print("Loading Chatterbox...")
+model = ChatterboxTTS.from_pretrained(device="cpu")
 
-voices = [
-    "am_adam",
-    "am_michael",
-    "am_echo",
-    "am_eric",
-    "am_fenrir",
-    "am_onyx",
-    "am_puck",
-]
+print("Generating speech...")
+audio = model.generate(
+    "Oh, you want candy? How terribly predictable. Go on, reach inside my head.",
+    audio_prompt_path="you've-done-it-you-stupid-old-man-now-you-got-to-undo-it.wav",
+    exaggeration=0.35,
+    cfg_weight=0.7,
+)
 
-# Different lines to test dramatic delivery
-lines = [
-    "Well, well, well... Another visitor. How unfortunate.",
-    "And I wanted a neck... Life is full of disappointments.",
-    "Oh, you're not afraid of me? How... interesting.",
-    "Go on. Reach inside my head. I dare you.",
-]
+ta.save("pumpkin_test.wav", audio.cpu(), model.sr)
 
-speeds = [0.9, 1.0, 1.1]
-
-def speak_sample(text, voice, speed):
-    for _, _, audio in pipeline(
-        text,
-        voice=voice,
-        speed=speed
-    ):
-        sd.play(audio, samplerate=24000)
-        sd.wait()
-
-for voice in voices:
-    print(f"\n{'=' * 45}")
-    print(f"VOICE: {voice}")
-    print(f"{'=' * 45}")
-
-    for speed in speeds:
-        print(f"\nSpeed: {speed}x")
-
-        for line in lines:
-            print(f"  {line}")
-            speak_sample(line, voice, speed)
-
-        input("\nPress Enter to try the next speed...")
-
-    input(f"\nFinished {voice}. Press Enter for next voice...")
-
-print("\nAll voices tested!")
+print("Done! Open pumpkin_test.wav to hear it.")
