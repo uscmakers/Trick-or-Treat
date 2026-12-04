@@ -5,3 +5,4 @@ __pycache__/
 error_log.txt
 /pocket-env/
 /tort/
+*.wav

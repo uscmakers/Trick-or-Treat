@@ -87,6 +87,7 @@ print("Preparing pumpkin voice...")
 start = time.perf_counter()
 
 voice_state = model.get_state_for_audio_prompt(REFERENCE_AUDIO)
+# voice_state = model.get_state_for_audio_prompt('fantine')
 
 print(f"Voice preparation: {time.perf_counter() - start:.2f}s")
 

@@ -6,6 +6,7 @@ import requests
 from ollama import Client
 from voice import speak
 from listen import listen
+import vlm
 
 MODEL = "llama3.1:8b"
 HOST = "http://127.0.0.1:11434"
@@ -220,6 +221,12 @@ def main():
                 messages.append({
                     "role": "user",
                     "content": user_input
+                })
+
+                # add visual info
+                messages.append({
+                    "role": "user",
+                    "content": "The following is a visual description of the scene in front of you: " + vlm.describe_img()
                 })
 
                 print("\n🎃 Pumpkin is thinking...")
