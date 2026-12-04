@@ -223,10 +223,10 @@ def main():
                     "content": user_input
                 })
 
-                # add visual info
+                visual_description = vlm.describe_img()
                 messages.append({
                     "role": "user",
-                    "content": "The following is a visual description of the scene in front of you: " + vlm.describe_img()
+                    "content": "The following is a visual description of the scene in front of you: " + visual_description
                 })
 
                 print("\n🎃 Pumpkin is thinking...")
@@ -254,6 +254,7 @@ def main():
                     messages.pop()
                     continue
 
+                print("Dialogue model response received.")
                 elapsed = time.perf_counter() - start
                 reply = (response.message.content or "").strip()
 

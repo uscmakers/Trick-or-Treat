@@ -1,6 +1,7 @@
 import ollama
 import cv2
 
+
 model = "qwen3-vl:8b"
 content = """
 You are a halloween animatronic being approached by children for candy.
@@ -41,9 +42,15 @@ def describe_img():
                 "role": "user",
                 "content": content,
                 "images": [image.tobytes()],
-        }]
+        }],
+        options={
+            "think": False
+        }
     )
 
-    print("Ollama response received!")
+    description = (response.message.content or "").strip()
+    print(f"Vision model response content: {description!r}")
+    if not description:
+        raise RuntimeError("Vision model returned an empty text response.")
 
-    return response["message"]["content"]
+    return description
